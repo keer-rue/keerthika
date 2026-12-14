@@ -1,0 +1,643 @@
+/* ==============================================================
+   Keerthika Paturi | Portfolio stylesheet
+   Shared by index.html (About me), work.html (My work)
+   and art.html (the live Recursive Rooms sketch).
+
+   The idea: the site is laid out like my p5.js sketch,
+   Recursive Rooms. The page is the sketch's dark background,
+   and every section is a "room": a flat block of color with a
+   thin dark gap around it. The five colors and the decorations
+   (stripes, a circle, nested squares, a plain room) all come
+   from the sketch.
+   ============================================================== */
+
+
+/* ---------- 1. Colors, spacing and font ---------- */
+
+:root {
+  /* the five colors in the sketch's PALETTE */
+  --cream: #f2e8cf;
+  --forest: #386641;
+  --leaf: #6a994e;
+  --brick: #bc4749;
+  --navy: #1d3557;
+
+  /* the sketch's background, which shows through as the gaps */
+  --ground: #1b1b1b;
+
+  --gap: 8px;                        /* space between rooms (GAP in the sketch) */
+  --edge: clamp(10px, 2vw, 20px);    /* margin around the whole floor plan */
+  --pad: clamp(20px, 3.4vw, 44px);   /* padding inside each room */
+
+  --font: "Jost", "Futura", "Century Gothic", "Avenir Next", Arial, sans-serif;
+
+  color-scheme: dark;
+}
+
+
+/* ---------- 2. Base styles ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ground);
+  color: var(--cream);
+  font-family: var(--font);
+  font-size: 1.125rem; /* 18px: Jost runs small, so the body text is a size up */
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.45em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); /* 28px to 40px */
+}
+
+h3 {
+  font-size: 1.375rem; /* 22px */
+}
+
+p {
+  max-width: 66ch;
+  margin: 0 0 1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* a clear outline for keyboard users, drawn in the room's text color */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+cite {
+  font-style: italic;
+}
+
+/* text that only screen readers announce */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the "Skip to content" link only appears when you tab to it */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 10;
+  padding: 10px 16px;
+  background-color: var(--cream);
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* ---------- 3. Header and navigation (the same on both pages) ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px var(--edge) 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* a tiny Recursive Rooms logo, drawn with CSS: three rooms and a circle */
+.brand::before {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background:
+    radial-gradient(circle 5px at 10px 16px, var(--forest) 4.6px, transparent 5px),
+    linear-gradient(var(--brick), var(--brick)) 20px 2px / 10px 13px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) 20px 17px / 10px 13px no-repeat,
+    linear-gradient(var(--cream), var(--cream)) 2px 2px / 16px 28px no-repeat;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 10px 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+/* the page you're on is drawn as a small cream room */
+.site-nav a[aria-current="page"] {
+  background-color: var(--cream);
+  color: var(--navy);
+}
+
+
+/* ---------- 4. The floor plan: a grid of rooms ---------- */
+
+.plan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--gap) var(--edge);
+}
+
+.room {
+  padding: var(--pad);
+}
+
+/* room colors; each text color is picked so it stays easy to read */
+.cream  { background-color: var(--cream);  color: var(--navy); }
+.navy   { background-color: var(--navy);   color: var(--cream); }
+.forest { background-color: var(--forest); color: var(--cream); }
+.brick  { background-color: var(--brick);  color: var(--cream); }
+.leaf   { background-color: var(--leaf);   color: var(--ground); }
+
+
+/* ---------- 5. Decorative rooms, drawn like the sketch ---------- */
+
+.motif {
+  --line: var(--cream); /* color of the stripes, circle or squares */
+  position: relative;
+  min-height: 110px;
+  padding: 0;
+}
+
+.line-navy { --line: var(--navy); }
+.line-leaf { --line: var(--leaf); }
+
+/* stripes, 2px wide and 10px apart */
+.stripes {
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 10px);
+}
+
+/* one centered circle, 60% of the room's shorter side (same as the sketch) */
+.circle {
+  background-image: radial-gradient(circle closest-side, var(--line) 60%, transparent calc(60% + 1px));
+}
+
+/* nested squares: a small SVG that stays centered at any size */
+.squares svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--line);
+}
+
+.squares rect {
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* a room split in two, like one step of the recursion */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+
+/* ---------- 6. Shared pieces inside rooms ---------- */
+
+.lede {
+  max-width: 34ch;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem); /* 18px to 22px */
+  line-height: 1.45;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 14px 24px;
+  background-color: var(--cream);
+  color: var(--navy);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 1.25em 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+}
+
+.hint,
+.credit {
+  font-size: 0.9375rem; /* 15px */
+}
+
+.credit a {
+  white-space: nowrap;
+}
+
+
+/* ---------- 7. About me page ---------- */
+
+.hello { grid-area: hello; }
+.a1    { grid-area: a1; }
+.a2    { grid-area: a2; }
+.a3    { grid-area: a3; }
+.start { grid-area: start; }
+.now   { grid-area: now; }
+.free  { grid-area: free; }
+.quiet { grid-area: quiet; }
+.site  { grid-area: site; }
+
+/* phones: one column, with three small rooms side by side */
+.plan--about {
+  grid-template-areas:
+    "hello hello hello"
+    "a1    a2    a3"
+    "start start start"
+    "now   now   now"
+    "free  free  free"
+    "site  site  site";
+}
+
+.quiet {
+  display: none;
+}
+
+.hello {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 280px;
+}
+
+.hello h1 {
+  margin-bottom: 0.3em;
+  font-size: clamp(3.25rem, 1.6rem + 6.4vw, 6.5rem); /* 52px to 104px */
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+/* tablets: six columns */
+@media (min-width: 640px) {
+  .plan--about {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "hello hello hello hello hello hello"
+      "a1    a1    a2    a2    a3    a3"
+      "start start start start start start"
+      "now   now   now   now   now   now"
+      "free  free  free  site  site  site";
+  }
+
+  .motif {
+    min-height: 150px;
+  }
+}
+
+/* laptops and up: twelve columns, laid out like a floor plan */
+@media (min-width: 960px) {
+  .plan--about {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: minmax(200px, auto) minmax(200px, auto);
+    grid-template-areas:
+      "hello hello hello hello hello hello hello hello a1    a1    a2    a2"
+      "hello hello hello hello hello hello hello hello a3    a3    a3    a3"
+      "start start start start start start now   now   now   now   now   now"
+      "free  free  free  free  quiet quiet site  site  site  site  site  site";
+  }
+
+  .quiet {
+    display: block;
+  }
+}
+
+
+/* ---------- 8. My work page ---------- */
+
+.intro   { grid-area: intro; }
+.deco    { grid-area: deco; }
+.art     { grid-area: art; }
+.song    { grid-area: song; }
+.data    { grid-area: data; }
+.reflect { grid-area: reflect; }
+.deco2   { grid-area: deco2; }
+
+/* phones and tablets: one column */
+.plan--work {
+  grid-template-areas:
+    "intro   intro   intro"
+    "deco    deco    deco"
+    "art     art     art"
+    "song    song    song"
+    "data    data    data"
+    "reflect reflect reflect"
+    "deco2   deco2   deco2";
+}
+
+.deco .motif,
+.deco2 {
+  min-height: 90px;
+}
+
+.intro h1 {
+  font-size: clamp(2.75rem, 1.8rem + 4vw, 4.5rem); /* 44px to 72px */
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* "On this page" links, drawn as small cream rooms */
+.jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin: 1.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jump a {
+  display: block;
+  padding: 10px 16px;
+  background-color: var(--cream);
+  color: var(--navy);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.jump a:hover {
+  text-decoration: underline;
+}
+
+/* every project room: a heading, the work itself, and a caption */
+.project {
+  display: grid;
+  gap: 24px 48px;
+  align-content: start;
+}
+
+.project-head h2 {
+  margin-bottom: 0.15em;
+}
+
+.kind {
+  font-weight: 500;
+}
+
+/* Recursive Rooms is 600 × 600 px. On smaller screens the
+   iframe is scaled down so the whole canvas still fits. */
+.sketch {
+  --scale: 1;
+  width: calc(600px * var(--scale));
+  height: calc(600px * var(--scale));
+  overflow: hidden;
+  background-color: var(--ground);
+}
+
+.sketch iframe {
+  display: block;
+  width: 600px;
+  height: 600px;
+  border: 0;
+  transform: scale(var(--scale));
+  transform-origin: top left;
+}
+
+@media (max-width: 700px) { .sketch { --scale: 0.8; } }
+@media (max-width: 545px) { .sketch { --scale: 0.62; } }
+@media (max-width: 432px) { .sketch { --scale: 0.52; } }
+@media (max-width: 372px) { .sketch { --scale: 0.46; } }
+@media (max-width: 336px) { .sketch { --scale: 0.42; } }
+
+/* the Strudel player */
+.player iframe {
+  display: block;
+  width: 100%;
+  height: 460px;
+  border: 0;
+  background-color: var(--ground);
+}
+
+/* the three R graphs */
+.charts {
+  display: grid;
+  gap: 40px;
+}
+
+.chart {
+  display: grid;
+  gap: 14px 40px;
+  margin: 0;
+}
+
+/* each graph sits on a white mat, like a print */
+.chart-img {
+  display: block;
+  padding: 12px;
+  background-color: #fff;
+}
+
+.chart h3 {
+  margin-bottom: 0.3em;
+}
+
+.reflect p {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* 17px to 19px */
+}
+
+@media (min-width: 900px) {
+  .chart {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+  }
+}
+
+/* laptops and up */
+@media (min-width: 960px) {
+  .plan--work {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "intro   intro   intro   intro   intro   intro   intro   intro   deco  deco  deco  deco"
+      "art     art     art     art     art     art     art     art     art   art   art   art"
+      "song    song    song    song    song    song    song    song    song  song  song  song"
+      "data    data    data    data    data    data    data    data    data  data  data  data"
+      "reflect reflect reflect reflect reflect reflect reflect reflect deco2 deco2 deco2 deco2";
+  }
+
+  /* the two small rooms stack on top of each other here */
+  .deco {
+    grid-template-columns: 1fr;
+  }
+
+  /* After Hours and Off Campus: title on the left, caption on the right */
+  .project--song,
+  .project--data {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .project--song {
+    grid-template-areas:
+      "head   text"
+      "player player";
+  }
+
+  .project--data {
+    grid-template-areas:
+      "head   text"
+      "charts charts"
+      "credit credit";
+  }
+
+  .project--song .project-head,
+  .project--data .project-head {
+    grid-area: head;
+  }
+
+  .project--song .project-text,
+  .project--data .project-text {
+    grid-area: text;
+  }
+
+  .player { grid-area: player; }
+  .charts { grid-area: charts; }
+  .credit { grid-area: credit; }
+}
+
+/* wide screens: the sketch on the left, with its title and caption
+   beside the bottom of it, like a label next to a painting */
+@media (min-width: 1100px) {
+  .project--art {
+    grid-template-columns: 600px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "frame head"
+      "frame text";
+    row-gap: 16px;
+  }
+
+  .project--art .sketch {
+    grid-area: frame;
+  }
+
+  .project--art .project-head {
+    grid-area: head;
+    align-self: end;
+  }
+
+  .project--art .project-text {
+    grid-area: text;
+  }
+}
+
+
+/* ---------- 9. Footer ---------- */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px var(--edge) 40px;
+  font-size: 0.9375rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
+/* ---------- 10. art.html: the live sketch on its own page ---------- */
+
+/* the canvas sits in the middle of the dark page */
+.sketch-page main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+/* p5.js sets the canvas to 600 × 600 px; on a narrow phone it
+   shrinks to fit the screen (clicks still land in the right place) */
+.sketch-page canvas {
+  display: block;
+  max-width: 100vw;
+  height: auto !important;
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My work | Keerthika Paturi</title>
+  <meta name="description" content="Keerthika Paturi's INFO-I101 projects: generative art in p5.js, a song written in Strudel, and data visualizations in R.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1b1b'/%3E%3Crect x='2' y='2' width='16' height='28' fill='%23f2e8cf'/%3E%3Crect x='20' y='2' width='10' height='13' fill='%23bc4749'/%3E%3Crect x='20' y='17' width='10' height='13' fill='%231d3557'/%3E%3Ccircle cx='10' cy='16' r='4.8' fill='%23386641'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html">
+      Keerthika Paturi
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">About me</a></li>
+        <li><a href="work.html" aria-current="page">My work</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- The page is a floor plan of "rooms" (see style.css, section 8) -->
+  <main class="plan plan--work" id="main">
+
+    <section class="room navy intro" aria-labelledby="work-title">
+      <h1 id="work-title">My work</h1>
+      <p>Here are three projects I made in INFO-I101 this fall. Each one started as a few rules written in code: a sketch that draws itself, a song built out of patterns, and graphs that turn TV ratings into a story.</p>
+      <nav class="jump" aria-label="On this page">
+        <ul>
+          <li><a href="#art">Recursive Rooms</a></li>
+          <li><a href="#song">After Hours</a></li>
+          <li><a href="#data">Off Campus in R</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- One room split in two, like one step of the recursion -->
+    <div class="split deco" aria-hidden="true">
+      <div class="room motif brick circle line-navy"></div>
+      <div class="room motif leaf stripes line-navy"></div>
+    </div>
+
+
+    <!-- ===== Project 1: generative art ===== -->
+    <section class="room cream project project--art art" id="art" aria-labelledby="art-title">
+      <div class="project-head">
+        <h2 id="art-title">Recursive Rooms</h2>
+        <p class="kind">Generative art made with p5.js</p>
+      </div>
+
+      <!-- The live sketch runs from art.html, which loads p5.js and my
+           sketch.js (the same code as in the p5 web editor).
+           To show it from the p5 web editor instead, change src="art.html" to
+           https://editor.p5js.org/YOUR-USERNAME/full/YOUR-SKETCH-ID -->
+      <div class="sketch">
+        <iframe src="art.html" title="Recursive Rooms, a live p5.js sketch. Click it to draw a new composition." loading="lazy"></iframe>
+      </div>
+
+      <div class="project-text">
+        <p>Recursive Rooms starts with one big rectangle and follows a single rule: split in two, or stop and become a room with stripes, a circle, nested squares, or nothing at all. Click the sketch for a new floor plan (near the left edge for a calm one, near the right for a busy one). What I find fascinating is that one tiny rule, repeated inside itself, never draws the same picture twice.</p>
+        <ul class="links">
+          <li><a href="art.html" target="_blank" rel="noopener">Open it full screen<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="sketch.js" target="_blank" rel="noopener">See the code<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ===== Project 2: Strudel song ===== -->
+    <section class="room forest project project--song song" id="song" aria-labelledby="song-title">
+      <div class="project-head">
+        <h2 id="song-title">After Hours</h2>
+        <p class="kind">A song written in code with Strudel</p>
+      </div>
+
+      <div class="project-text">
+        <p>After Hours is a lo-fi loop in A minor: 808 drums, bass, electric-piano chords, and a vibraphone melody, cycling through Am, F, C, and G at 85 BPM. Press play and give it about 11 seconds, because the melody waits four cycles before it comes in. When my guest producer said the drums felt busy and the melody got lost, I halved the hi-hats and turned the chords down, and I learned that the best fix is often taking something out.</p>
+        <p class="hint">On an iPhone, turn off silent mode to hear it.</p>
+        <ul class="links">
+          <li><a href="https://strudel.cc/#Ly8gIkFmdGVyIEhvdXJzIiAtIGZpbmFsIHZlcnNpb24KLy8gTG8tZmkgbG9vcCBpbiBBIG1pbm9yLiBDaG9yZCBwcm9ncmVzc2lvbjogQW0gLSBGIC0gQyAtIEcgKG9uZSBjaG9yZCBwZXIgY3ljbGUpCgpzZXRjcG0oODUvNCkgLy8gODUgYmVhdHMgcGVyIG1pbnV0ZSwgNCBiZWF0cyBwZXIgY3ljbGUKCi8vIERSVU1TOiBjb21tYXMgbGF5ZXIga2ljaywgc25hcmUsIGFuZCBoaS1oYXRzOyA8fiBiZD4gYWRkcyBhIGtpY2sgZXZlcnkgb3RoZXIgY3ljbGUKLy8gUkVWSVNJT046IGhpLWhhdHMgc2xvd2VkIGZyb20gaGgqOCB0byBoaCo0IHNvIHRoZSBkcnVtcyBmZWVsIGxlc3MgYnVzeQpkcnVtczogc291bmQoImJkIH4gW34gYmRdIFt%2BIDx%2BIGJkPl0sIH4gc2QgfiBzZCwgaGgqNCIpCiAgLmJhbmsoIlJvbGFuZFRSODA4IikKCi8vIEJBU1M6IHNjYWxlIGRlZ3JlZXM7IC5hZGQoKSBzaGlmdHMgdGhlIHBhdHRlcm4gdG8gYSBuZXcgY2hvcmQgcm9vdCBlYWNoIGN5Y2xlCmJhc3M6IG4oIjAgfiBbfiAwXSA0Ii5hZGQoIjwwIC0yIDIgLTE%2BIikpCiAgLnNjYWxlKCJBMjptaW5vciIpCiAgLnNvdW5kKCJnbV9hY291c3RpY19iYXNzIikKCi8vIENIT1JEUzogY29tbWFzIHN0YWNrIHRocmVlIG5vdGVzIGludG8gYSBjaG9yZDsgXyBob2xkcyBpdAovLyBSRVZJU0lPTjogcXVpZXRlciAoMC42IHRvIDAuNCkgc28gdGhlIG1lbG9keSBzdGFuZHMgb3V0LAovLyBhbmQgYSBmaWx0ZXIgc2xvd2x5IG9wZW5zIGFuZCBjbG9zZXMgb3ZlciA4IGN5Y2xlcwpjaG9yZHM6IG4oIlswLDIsNF0gXyBfIFswLDIsNF0iLmFkZCgiPDAgLTIgMiAtMT4iKSkKICAuc2NhbGUoIkEzOm1pbm9yIikKICAuc291bmQoImdtX2VwaWFubzEiKQogIC5nYWluKDAuNCkKICAubHBmKHNpbmUucmFuZ2UoODAwLCA0MDAwKS5zbG93KDgpKQogIC5yb29tKDAuNSkKCi8vIE1FTE9EWTogbmFtZWQgbm90ZXM7IDwgPiBwbGF5cyBvbmUgbGluZSBwZXIgY3ljbGUsIF8gaG9sZHMsIH4gcmVzdHMKLy8gUkVWSVNJT046IGxvdWRlciB3aXRoIC5nYWluKDEpLCBhbmQgaXQgc2l0cyBvdXQgdGhlIGZpcnN0IDQgY3ljbGVzCi8vIG9mIGV2ZXJ5IDE2IHNvIHRoZSBzb25nIGJ1aWxkcyBiZWZvcmUgdGhlIG1lbG9keSBjb21lcyBpbgptZWxvZHk6IG5vdGUoYDwKICBbZTUgXyBjNSBkNSBlNSBfIH4gfl0KICBbZjUgXyBlNSBjNSBhNCBfIH4gfl0KICBbZzUgXyBlNSBkNSBjNSBfIH4gfl0KICBbZDUgXyBiNCBjNSBkNSBfIF8gfl0KPmApCiAgLnNvdW5kKCJnbV92aWJyYXBob25lIikKICAuZ2FpbigxKQogIC5yb29tKDAuNikKICAubWFzaygiPDAhNCAxITEyPiIpCg%3D%3D" target="_blank" rel="noopener">Open After Hours in Strudel<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <div class="player">
+        <iframe src="https://strudel.cc/#Ly8gIkFmdGVyIEhvdXJzIiAtIGZpbmFsIHZlcnNpb24KLy8gTG8tZmkgbG9vcCBpbiBBIG1pbm9yLiBDaG9yZCBwcm9ncmVzc2lvbjogQW0gLSBGIC0gQyAtIEcgKG9uZSBjaG9yZCBwZXIgY3ljbGUpCgpzZXRjcG0oODUvNCkgLy8gODUgYmVhdHMgcGVyIG1pbnV0ZSwgNCBiZWF0cyBwZXIgY3ljbGUKCi8vIERSVU1TOiBjb21tYXMgbGF5ZXIga2ljaywgc25hcmUsIGFuZCBoaS1oYXRzOyA8fiBiZD4gYWRkcyBhIGtpY2sgZXZlcnkgb3RoZXIgY3ljbGUKLy8gUkVWSVNJT046IGhpLWhhdHMgc2xvd2VkIGZyb20gaGgqOCB0byBoaCo0IHNvIHRoZSBkcnVtcyBmZWVsIGxlc3MgYnVzeQpkcnVtczogc291bmQoImJkIH4gW34gYmRdIFt%2BIDx%2BIGJkPl0sIH4gc2QgfiBzZCwgaGgqNCIpCiAgLmJhbmsoIlJvbGFuZFRSODA4IikKCi8vIEJBU1M6IHNjYWxlIGRlZ3JlZXM7IC5hZGQoKSBzaGlmdHMgdGhlIHBhdHRlcm4gdG8gYSBuZXcgY2hvcmQgcm9vdCBlYWNoIGN5Y2xlCmJhc3M6IG4oIjAgfiBbfiAwXSA0Ii5hZGQoIjwwIC0yIDIgLTE%2BIikpCiAgLnNjYWxlKCJBMjptaW5vciIpCiAgLnNvdW5kKCJnbV9hY291c3RpY19iYXNzIikKCi8vIENIT1JEUzogY29tbWFzIHN0YWNrIHRocmVlIG5vdGVzIGludG8gYSBjaG9yZDsgXyBob2xkcyBpdAovLyBSRVZJU0lPTjogcXVpZXRlciAoMC42IHRvIDAuNCkgc28gdGhlIG1lbG9keSBzdGFuZHMgb3V0LAovLyBhbmQgYSBmaWx0ZXIgc2xvd2x5IG9wZW5zIGFuZCBjbG9zZXMgb3ZlciA4IGN5Y2xlcwpjaG9yZHM6IG4oIlswLDIsNF0gXyBfIFswLDIsNF0iLmFkZCgiPDAgLTIgMiAtMT4iKSkKICAuc2NhbGUoIkEzOm1pbm9yIikKICAuc291bmQoImdtX2VwaWFubzEiKQogIC5nYWluKDAuNCkKICAubHBmKHNpbmUucmFuZ2UoODAwLCA0MDAwKS5zbG93KDgpKQogIC5yb29tKDAuNSkKCi8vIE1FTE9EWTogbmFtZWQgbm90ZXM7IDwgPiBwbGF5cyBvbmUgbGluZSBwZXIgY3ljbGUsIF8gaG9sZHMsIH4gcmVzdHMKLy8gUkVWSVNJT046IGxvdWRlciB3aXRoIC5nYWluKDEpLCBhbmQgaXQgc2l0cyBvdXQgdGhlIGZpcnN0IDQgY3ljbGVzCi8vIG9mIGV2ZXJ5IDE2IHNvIHRoZSBzb25nIGJ1aWxkcyBiZWZvcmUgdGhlIG1lbG9keSBjb21lcyBpbgptZWxvZHk6IG5vdGUoYDwKICBbZTUgXyBjNSBkNSBlNSBfIH4gfl0KICBbZjUgXyBlNSBjNSBhNCBfIH4gfl0KICBbZzUgXyBlNSBkNSBjNSBfIH4gfl0KICBbZDUgXyBiNCBjNSBkNSBfIF8gfl0KPmApCiAgLnNvdW5kKCJnbV92aWJyYXBob25lIikKICAuZ2FpbigxKQogIC5yb29tKDAuNikKICAubWFzaygiPDAhNCAxITEyPiIpCg%3D%3D" title="After Hours, a Strudel song. Press play at the top of the player." loading="lazy" allow="autoplay"></iframe>
+      </div>
+    </section>
+
+
+    <!-- ===== Project 3: R data visualizations ===== -->
+    <section class="room cream project project--data data" id="data" aria-labelledby="data-title">
+      <div class="project-head">
+        <h2 id="data-title">Off Campus, by the numbers</h2>
+        <p class="kind">Data visualization in R</p>
+      </div>
+
+      <div class="project-text">
+        <p>For the &ldquo;R You Watching?&rdquo; homework, I pulled TVmaze data for all eight episodes of <cite>Off Campus</cite> and made three graphs in R. I picked a show I love, so the fun part was checking the data against my own opinion, and the numbers agree with me: the finale is the best episode.</p>
+      </div>
+
+      <!-- My three graphs: the PNGs sit next to this file, named
+           histogram.png, line-graph.png and bar-graph.png.
+           Click a graph to see it full size. -->
+      <div class="charts">
+        <figure class="chart">
+          <a class="chart-img" href="histogram.png">
+            <img src="histogram.png" alt="Histogram of the eight Off Campus episode ratings from TVmaze. Most episodes fall between 8.0 and 8.3, while two episodes rated 8.7 and 8.8 stand apart on the right, so the distribution is slightly right-skewed.">
+          </a>
+          <figcaption>
+            <h3>How the episodes rated</h3>
+            <p>Every episode is rated 8.0 or higher. Most sit between 8.0 and 8.3, and the last two pull the mean (8.31) just above the median (8.25).</p>
+          </figcaption>
+        </figure>
+
+        <figure class="chart">
+          <a class="chart-img" href="line-graph.png">
+            <img src="line-graph.png" alt="Line graph of Off Campus episode ratings in order, episodes 1 to 8. The line starts at 8.3, drifts down to a low of 8.0 at episode 5, then climbs back to 8.3 at episode 6, 8.7 at episode 7 and 8.8 at the finale, episode 8.">
+          </a>
+          <figcaption>
+            <h3>Ratings across the season</h3>
+            <p>Ratings slip from 8.3 in episode 1 to a low of 8.0 in episode 5, then jump to 8.7 and 8.8 for the last two episodes. Customizing this graph taught me that where the y-axis starts can make the same change look dramatic or almost flat.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="chart">
+          <a class="chart-img" href="bar-graph.png">
+            <img src="bar-graph.png" alt="Horizontal bar graph showing how many of the eight Off Campus episode descriptions mention each term: Hannah 7, Garrett 6, hockey 2, and music 2.">
+          </a>
+          <figcaption>
+            <h3>What the episodes are about</h3>
+            <p>I counted how many episode descriptions mention four words: Hannah (7), Garrett (6), hockey (2), and music (2). Hockey is a huge part of the show, but some descriptions say &ldquo;the game&rdquo; instead, which reminded me that a word count only finds the exact word you search for.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="credit">Episode data from <a href="https://www.tvmaze.com/">TVmaze</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </section>
+
+
+    <!-- ===== Reflection ===== -->
+    <section class="room brick reflect" id="reflection" aria-labelledby="reflect-title">
+      <h2 id="reflect-title">Reflection</h2>
+      <p>All three projects ended up working the same way: I wrote a few rules and let the computer turn them into something I could see or hear. &ldquo;Split or stop&rdquo; became a new floor plan with every click, short patterns like hh*4 stacked into a whole song, and a few lines of R turned eight ratings into a story. That's honestly not so different from finance, where a model is a set of rules you run on data to spot what you can't see by eye. The skill I'm keeping is changing one thing at a time, running it again, and noticing what actually changed. Next, I want to bring these tools to my research on ancient Indian astronomy, where astronomers described the motion of the planets in huge cycles of time. Charting those cycles in R, or even turning them into a Strudel pattern, sounds like the perfect next project.</p>
+    </section>
+
+    <div class="room motif navy squares line-leaf deco2" aria-hidden="true">
+      <svg viewBox="0 0 100 100" focusable="false">
+        <rect x="10" y="10" width="80" height="80"/>
+        <rect x="15" y="15" width="70" height="70"/>
+        <rect x="20" y="20" width="60" height="60"/>
+        <rect x="25" y="25" width="50" height="50"/>
+        <rect x="30" y="30" width="40" height="40"/>
+        <rect x="35" y="35" width="30" height="30"/>
+        <rect x="40" y="40" width="20" height="20"/>
+        <rect x="45" y="45" width="10" height="10"/>
+      </svg>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Keerthika Paturi. Made with HTML and CSS for INFO-I101 at Indiana University.</p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+</body>
+</html>
